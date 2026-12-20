@@ -1,0 +1,44 @@
+### 1. Register a user
+POST http://localhost:8001/api/v1/users
+Content-Type: application/json
+
+{
+  "name": "Sai Raj",
+  "email": "sai@example.com",
+  "password": "LocalDemoPassword123!",
+  "phone": "9876543210"
+}
+
+### 2. Create a product (copy the returned product UUID)
+POST http://localhost:8002/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop",
+  "description": "Demo gaming laptop",
+  "price": 55000.00,
+  "initial_quantity": 10
+}
+
+### 3. Create an order (replace the UUIDs with actual returned IDs)
+POST http://localhost:8003/api/v1/orders
+Content-Type: application/json
+Idempotency-Key: demo-order-0001
+
+{
+  "user_id": "REPLACE_WITH_USER_UUID",
+  "items": [
+    {
+      "product_id": "REPLACE_WITH_PRODUCT_UUID",
+      "quantity": 1
+    }
+  ]
+}
+
+### 4. List products
+GET http://localhost:8002/api/v1/products
+
+### 5. Check service health
+GET http://localhost:8001/health
+GET http://localhost:8002/health
+GET http://localhost:8003/health
